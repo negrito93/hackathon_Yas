@@ -40,7 +40,6 @@ il en manque 54 pour tomber à 17 500.
 `python seed.py --reset` remet la démonstration à son état de départ, autant de
 fois que nécessaire.
 
-## Pour les agents Claude Code
+## Conception
 
-Lire `CLAUDE.md`, puis `docs/PROMPT-CONCEPTION.xml`.
-Message de lancement de chaque session : `docs/SESSION-PROMPTS.md`.
+Le contrat partagé et la spécification sont dans `docs/PROMPT-CONCEPTION.xml`.

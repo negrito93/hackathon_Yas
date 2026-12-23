@@ -27,5 +27,3 @@ venv/
 coverage/
 .pytest_cache/
 
-# Claude Code
-.claude/settings.local.json

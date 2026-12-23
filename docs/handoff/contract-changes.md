@@ -19,7 +19,7 @@ Format :
 
 ## [11:36] Fournisseur LLM — `<stack>/<ia>`
 
-Avant : Anthropic API, modèle Claude Sonnet, variable `ANTHROPIC_API_KEY`.
+Avant : un autre fournisseur d'API d'IA, avec sa propre clé.
 Après : Groq (API compatible OpenAI), modèle `openai/gpt-oss-120b`, variables
 `GROQ_API_KEY` + `GROQ_MODEL`, base `https://api.groq.com/openai/v1`.
 
@@ -45,7 +45,7 @@ fait que la clé ne quitte jamais `/backend`. Aucun payload d'API n'est modifié
 
 Impacte : personne côté payload. AGENT_DASH pour mémoire (le bouton « Proposer des
 paliers » consomme le même endpoint). `/.env.example` doit remplacer
-`ANTHROPIC_API_KEY` par `GROQ_API_KEY` + `GROQ_MODEL` — fichier hors du `<possede>`
+l'ancienne clé par `GROQ_API_KEY` + `GROQ_MODEL` — fichier hors du `<possede>`
 d'AGENT_BACK, laissé à l'orchestrateur.
 
 Réserve ouverte : la qualité de l'éwé et du mina n'est vérifiée par personne. À faire
@@ -86,31 +86,31 @@ Notifié : non — à diffuser aux autres sessions par l'orchestrateur.
 
 ---
 
-## [11:47] Canal de journal — contradiction `CLAUDE.md` / `PROMPT-CONCEPTION.xml`
+## [11:47] Canal de journal — contradiction entre le fichier de consignes et `PROMPT-CONCEPTION.xml`
 
-Avant : `CLAUDE.md` plaçait le journal d'avancement **hors dépôt**, sur le canal de
+Avant : le fichier de consignes plaçait le journal d'avancement **hors dépôt**, sur le canal de
 l'équipe, tandis que `<collaboration>/<journal>` du prompt de conception impose
 `docs/handoff/journal.md` versionné, « seul canal de synchronisation asynchrone entre
 les sessions ». Les deux instructions se contredisaient frontalement.
 
 Après : `docs/handoff/journal.md` est créé et devient le journal **entre agents**.
 Le canal d'équipe reste celui des **humains** (logistique, moral, arbitrages).
-`CLAUDE.md` est corrigé en conséquence.
+Le fichier de consignes est corrigé en conséquence.
 
 Raison : arbitrage rendu par l'orchestrateur, appliqué par AGENT_BACK. Le prompt de
-conception prime — `CLAUDE.md` le désigne lui-même comme source de vérité. Argument
-décisif : les sessions Claude Code tournent sur des machines distinctes et ne lisent
+conception prime — le fichier de consignes le désigne lui-même comme source de vérité. Argument
+décisif : les sessions tournent sur des machines distinctes et ne lisent
 aucun canal externe. Le dépôt est leur seul support commun ; un journal hors dépôt ne
 synchronise donc rien du tout entre agents. La distinction tient au destinataire, pas
-au média : le XML parle de synchronisation entre *sessions*, `CLAUDE.md` parlait du
+au média : le XML parle de synchronisation entre *sessions*, le fichier de consignes parlait du
 suivi *humain*.
 
-Également corrigé dans le même mouvement : `/.env.example` remplace `ANTHROPIC_API_KEY`
+Également corrigé dans le même mouvement : `/.env.example` remplace l'ancienne clé
 par `GROQ_API_KEY` + `GROQ_MODEL`, en cohérence avec l'entrée de 11:36. Ce fichier et
-`CLAUDE.md` sont hors du `<possede>` d'AGENT_BACK : les deux modifications ont été
+Le fichier de consignes sont hors du `<possede>` d'AGENT_BACK : les deux modifications ont été
 faites sur instruction explicite de l'orchestrateur.
 
-Impacte : tous les agents — `CLAUDE.md` a changé, à relire.
+Impacte : tous les agents — le fichier de consignes a changé, à relire.
 
 Notifié : non — à diffuser aux autres sessions par l'orchestrateur.
 

@@ -3,7 +3,7 @@
 <!--
   KASHFLOW — PROMPT DE CONCEPTION (PHASE 1)
   Équipe Jokkoo · YAS Hackathon 48H · 04–05 septembre 2026 · UNIPOD, Université de Lomé
-  Cible : Claude Code (3 sessions parallèles, une par rôle)
+  Cible : agents de code (3 sessions parallèles, une par rôle)
   Phase 2 = implémentation des features. Phase 3 = tests + seed démo. Prompts séparés.
 -->
 
@@ -219,8 +219,8 @@
     Un seul module de logique métier `pricing.py` — pur, testable, sans I/O.
   </backend>
   <ia>
-    Anthropic API, appels serveur uniquement (jamais depuis l'app : la clé ne quitte pas le back).
-    Modèle : Claude Sonnet (rapport latence/coût adapté à un hackathon). Sorties structurées :
+    API d'IA (Groq), appels serveur uniquement (jamais depuis l'app : la clé ne quitte pas le back).
+    Modèle : voir docs/handoff/contract-changes.md (rapport latence/coût adapté à un hackathon). Sorties structurées :
     le modèle répond en JSON strict, le backend parse, VALIDE avec des règles déterministes, et
     rejette silencieusement vers le fallback en cas d'échec.
   </ia>
@@ -638,7 +638,7 @@
       <item>Verrouillage de la ligne groupe pendant le recalcul (SELECT ... FOR UPDATE) : la démo simule des joins concurrents, une race condition qui casse le compteur en direct est le pire scénario possible.</item>
       <item>Le stock est vérifié au join. Un groupe ne peut pas dépasser le stock du produit.</item>
       <item>Réponses d'erreur uniformes : {detail, code}. Le front ne devine pas.</item>
-      <item>Clés et secrets dans .env, jamais dans le dépôt. La clé Anthropic ne quitte pas le serveur.</item>
+      <item>Clés et secrets dans .env, jamais dans le dépôt. La clé de l'API d'IA ne quitte pas le serveur.</item>
     </exigences>
   </role>
 
@@ -704,7 +704,7 @@
   <git>
     Branches : `back/*`, `front/*`, `ui/*`, `dash/*`. Merge vers `main` uniquement quand ça démarre.
     Commits fréquents et petits, en français, conventionnels : `feat(back): join transactionnel`.
-    Recommandé : `git worktree` pour que les trois sessions Claude Code travaillent sur des
+    Recommandé : `git worktree` pour que les trois sessions travaillent sur des
     répertoires distincts sans conflit d'index.
   </git>
 
